@@ -1,0 +1,2 @@
+import { z } from 'zod';
+export const portalSearch = z.object({ q: z.string().optional(), department: z.string().optional(), state: z.string().optional(), qualification: z.string().optional(), type: z.string().optional(), sort: z.string().optional(), category: z.string().optional() });

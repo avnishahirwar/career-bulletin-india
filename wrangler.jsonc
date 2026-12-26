@@ -1,0 +1,10 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "career-bulletin-india",
+  "main": "src/server.ts",
+  "compatibility_date": "2026-12-26",
+  "observability": {
+    "enabled": true
+  },
+  "previews": {}
+}

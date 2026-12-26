@@ -1,29 +1,44 @@
-# Welcome to your Lovable project
+# Career Bulletin India
 
-This project was built with [Lovable](https://lovable.dev).
+Independent India government-jobs and exam-information portal.
 
-## Build with Lovable
+## Current scope
 
-Open your project in the [Lovable editor](https://lovable.dev) and keep building.
+The frontend organizes recruitment and exam information into latest jobs, results, admit cards, answer keys, admissions, syllabi, exam calendars, scholarships and official-source guidance. It includes Hindi/English interface support.
 
-- **Ship faster**: describe what you want to build and Lovable handles the code.
-- **Stay in sync**: connect the project to GitHub and every change made in Lovable is committed straight to your repository.
-- **Full ownership**: this code is yours. Push to your repository and your changes sync back into Lovable, ready for your next prompt.
+**Important:** The current seed records are visibly marked as sample/demo data. They are not real vacancies, examination results or official deadlines. The portal is independent and is not a government website. No application or fee payment should be made through this demo. Live notices must be checked against the recruiting authority's official source before publication.
 
 ## Development
 
-Prefer working locally? You need Node.js and npm — [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating).
+This project uses TanStack Start, React, TypeScript, Vite and Tailwind CSS.
 
 ```sh
-git clone <this-repository-url>
-cd <repository-name>
-npm i
-npm run dev
+bun install
+bun run dev
 ```
 
-## Built with
+Run the current checks:
 
-- TanStack Start
-- TypeScript
-- React
-- Tailwind CSS
+```sh
+bun run test
+bun run build
+```
+
+## Cloudflare Workers deployment
+
+The project is configured for Cloudflare Workers using the Cloudflare Vite plugin and Wrangler.
+
+```sh
+bun run build
+bunx wrangler deploy
+```
+
+The connected Cloudflare Workers Build pipeline is configured to deploy commits from `main`. Feature branches can create previews when preview builds are enabled.
+
+## Content integrity
+
+- Publish a notice only after verifying its official recruitment/exam-authority source.
+- Store the canonical official notice URL and the official application URL separately.
+- Do not invent vacancy counts, eligibility, fees, age limits, dates or application links.
+- Avoid duplicate notices by comparing official URLs and notification identifiers.
+- Keep sample data clearly labelled until verified live content replaces it.

@@ -88,6 +88,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { name: "application-name", content: "Career Bulletin India" },
       { name: "project-note", content: "Working title: India Government Jobs Portal. Public masthead subject to renaming." },
       { name: "google-site-verification", content: "8jXZl0TW4ibLexg6Q4mHYH8_0gSD6_qR5MOZasEJpb0" },
+      { name: "google-site-verification", content: "yCU-M81QAz8gmhY1dFrABsdA4SfNsyAsbxq7-3Do_IQ" },
       { name: "robots", content: "noindex, follow" },
       { property: "og:title", content: "Career Bulletin India" },
       { property: "og:description", content: "Independent India recruitment and exam-information portal. Frontend demonstration with sample content only." },

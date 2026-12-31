@@ -28,8 +28,10 @@ export function filterRecords(items: RecordItem[], filters: Filters): RecordItem
   const filtered = items.filter(item => (!q || `${item.title} ${item.hi} ${item.organisation} ${item.department} ${item.state} ${item.qualification}`.toLocaleLowerCase().includes(q)) && (!filters.department || item.department === filters.department) && (!filters.state || item.state === filters.state) && (!filters.qualification || item.qualification === filters.qualification) && (!filters.type || item.type === filters.type) && (!filters.category || item.category === filters.category));
   return [...filtered].sort((a, b) => filters.sort === 'title' ? a.title.localeCompare(b.title) : filters.sort === 'oldest' ? a.date.localeCompare(b.date) : b.date.localeCompare(a.date));
 }
+const CAREER_BULLETIN_ORIGIN = 'https://career-bulletin-india.avnishahirwar.workers.dev';
 export function pageHead(title: string, description: string, path: string) {
-  return { meta: [{ title: `${title} | Career Bulletin India` }, { name: 'description', content: description }, { name: 'robots', content: 'noindex, follow' }, { property: 'og:title', content: `${title} | Career Bulletin India` }, { property: 'og:description', content: description }, { property: 'og:type', content: 'website' }, { property: 'og:url', content: path }, { name: 'twitter:card', content: 'summary' }], links: [{ rel: 'canonical', href: path }] };
+  const canonicalUrl = new URL(path, CAREER_BULLETIN_ORIGIN).href;
+  return { meta: [{ title: `${title} | Career Bulletin India` }, { name: 'description', content: description }, { name: 'robots', content: 'noindex, follow' }, { property: 'og:site_name', content: 'Career Bulletin India' }, { property: 'og:title', content: `${title} | Career Bulletin India` }, { property: 'og:description', content: description }, { property: 'og:type', content: 'website' }, { property: 'og:url', content: canonicalUrl }, { name: 'twitter:card', content: 'summary' }], links: [{ rel: 'canonical', href: canonicalUrl }] };
 }
 export const filterOptions = { department: ['Administration', 'Engineering', 'Research', 'Education'], state: ['All India', 'Madhya Pradesh', 'Uttar Pradesh', 'Delhi'], qualification: ['Graduate', 'Diploma', '12th Pass'], type: ['Full-time', 'Apprenticeship'] };
 export const SAMPLE_LABEL = 'SAMPLE DATA — NOT A LIVE VACANCY';
